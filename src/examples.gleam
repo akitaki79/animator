@@ -36,6 +36,8 @@ fn draw(shape_slider: Int) -> List(Path) {
     suspenders(Point(320, -230), Point(560, 40), Point(800, 40), 10),
     flock(t),
   ])
+  // Play the whole scene 4x faster, so it builds in about 3 seconds.
+  |> list.map(fn(p) { Path(p.shape, p.start / 4, p.end / 4, p.thickness) })
 }
 
 // The color part way from a to b: 0 gives a, 100 gives b.
