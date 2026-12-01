@@ -1,0 +1,14 @@
+# Compiled output (`gleam build` recreates it). The deployable files live in
+# public/, which `gleam dev publish` writes and which IS committed for Render.
+build/
+
+# Course submission and academic-integrity files: they go in the submission
+# bundle, not in this repository.
+.provenance/
+.provenance-manifest
+.server_logs/
+*.zip
+
+# Editor and OS files
+.vscode/
+.DS_Store

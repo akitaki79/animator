@@ -1,0 +1,75 @@
+Landscape Mode
+
+My extension adds a Landscape Mode that makes it much easier to write draw
+functions for scenery, and ships with an animated drawing of the Golden Gate
+Bridge as its starting example (the first drawing in the menu).
+
+1. A landscape canvas
+
+A "Landscape" toggle in the control bar switches the open drawing between the
+usual square canvas and a wide 16:9 canvas, like a landscape photo. In
+landscape mode, x runs from -800 to 800 and y from -450 to 450 (y still grows
+downward), so drawings keep their proportions. Each drawing remembers its mode
+in localStorage, so the Golden Gate opens wide and the tree stays square. A new
+drawing created while a landscape is open starts from a small landscape
+template instead of a single line.
+
+2. Color
+
+A new Color(r, g, b) record (each part from 0 to 255) gives shapes their own
+colors. A few named colors are built in, such as sky_blue, ocean_blue,
+grass_green, sand_tan, snow_white, sun_yellow, and bridge_orange (the Golden
+Gate's International Orange). Their names end in a color word so that they
+don't clash with functions a scene might define, like sky() or sun(). Plain Lines
+keep the app's default color, so existing drawings look the same.
+
+3. New shapes
+
+These are new Shape variants, so Point, Line, and Path are unchanged:
+
+- ColorLine(start, end, color): a straight line in a chosen color.
+- Curve(start, control, end, color): a smooth quadratic curve that bends toward
+  the control point, for suspension cables, waves, and hilltops. It is sampled
+  into many short segments, so it animates being drawn along its length.
+- Arc(center, radius, from, to, color): part of a circle, from one angle to
+  another in degrees (0 points right, 90 points up), for the sun, the moon, and
+  arches. A thick full-circle Arc draws a solid disc.
+- Polygon(points, color): a filled region with the given corners, for sky,
+  water, mountains, and buildings. Instead of being traced, a filled region
+  fades in over its Path's start and end times.
+
+Paths are drawn in list order, so later paths are painted on top: a scene is
+written back to front (sky, then hills, then water, then the bridge).
+
+4. Built-ins for scenery
+
+- range(from, to): the list of ints from "from" up to (not including) "to", so
+  repeated details like the bridge's vertical cables or rows of waves can be
+  drawn with list.map instead of being written out one by one.
+- hills(seed, y, height, color): a filled Polygon shaped like a smooth, random
+  ridge of hills that sits on the line y, rises up to height above it, and is
+  filled down to the bottom of the canvas. The same seed always gives the same
+  ridge, so hills don't jump around while the code is being edited, and a
+  different seed gives a different range.
+
+The built-in reference panel beside the editor lists all of these.
+
+5. The Golden Gate example
+
+The scene is built in layers over time: the sky and the sun first, then the
+Marin hills, then the bay, then the two towers rising, the road deck, the main
+cables sweeping across as curves, and finally the vertical suspender cables
+dropping down one after another, with waves rolling across the water. Last,
+a V-shaped flock of gulls flaps into the sky one bird at a time, each bird two
+Curves for its wings.
+
+The shape slider sets the time of day: at 0 the sun is high in a blue sky, and
+as the slider moves to 100 the sun sinks until it is half hidden behind the
+hills, while the sky, the water, and the hills shift toward sunset colors. In
+the evening, a column of glinting streaks appears on the water below the sun,
+like its reflection. The flock of gulls also flies across the sky as the
+slider moves, climbing over the towers, and darkens into silhouettes at
+sunset. The example is also a tour of the new features: the sky is
+a gradient of twelve Polygon bands made with range, the cables are Curves, and
+the suspender cables are placed along those curves by a small helper written
+in the drawing language itself.

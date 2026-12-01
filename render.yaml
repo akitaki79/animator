@@ -1,0 +1,8 @@
+# Render Blueprint: a static site that serves the prebuilt app in public/.
+# To update the live site, run `gleam dev publish`, then commit and push.
+services:
+  - type: web
+    name: animator
+    runtime: static
+    buildCommand: echo "Serving the prebuilt files in public/"
+    staticPublishPath: ./public
