@@ -19,10 +19,6 @@ let clock = 0; // the drawing's time, in tenths of a second, in [0, endClock]
 let lastTs = 0;
 let running = false;
 let framesWithoutCanvas = 0;
-// The size of the world shown on the canvas, centred on the origin: 1000 × 1000
-// normally, or 1600 × 900 in Landscape Mode (see setWorld).
-let worldWidth = 1000;
-let worldHeight = 1000;
 
 const TENTHS_PER_SECOND = 10;
 // How many frames (about 10 seconds' worth) to wait for the canvas to appear
@@ -72,13 +68,6 @@ function drawingEndClock(paths) {
 
 export function setSpeed(r) {
   rate = r;
-}
-
-// Landscape Mode: change the size of the world the canvas shows. The canvas
-// element is styled with the same proportions, so the scale stays uniform.
-export function setWorld(width, height) {
-  worldWidth = width;
-  worldHeight = height;
 }
 
 // Jump the animation back to the start (empty canvas).
@@ -143,7 +132,9 @@ function render() {
   // (0, 0) to the middle, so positive coordinates run toward the bottom-right
   // corner. One scale for both axes keeps circles round even if the element's
   // proportions are briefly off while it resizes.
-  const scale = Math.min(w / worldWidth, h / worldHeight);
+  // Landscape Mode sets the world's size in world_ffi.mjs (see setWorld there).
+  const world = globalThis.animatorWorld ?? { width: 1000, height: 1000 };
+  const scale = Math.min(w / world.width, h / world.height);
   ctx.setTransform(scale, 0, 0, scale, w / 2, h / 2);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";

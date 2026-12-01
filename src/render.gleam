@@ -44,7 +44,7 @@ pub fn reset_clock() -> Nil
 /// Set the size of the world that the canvas shows, centred on the origin:
 /// 1000 by 1000 normally, or 1600 by 900 in Landscape Mode. The canvas element
 /// must have the same proportions (see the .canvas.wide class).
-@external(javascript, "./canvas.mjs", "setWorld")
+@external(javascript, "./world_ffi.mjs", "setWorld")
 pub fn set_world(width: Float, height: Float) -> Nil
 
 /// The thickness that marks a RenderPath as a filled region (a Polygon)
